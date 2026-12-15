@@ -90,6 +90,49 @@ body.bloomed .flower-wrap {
 .f-right { --tilt: 9deg; animation-duration: 4.6s; animation-delay: 0.8s; }
 .f-left .bloom, .f-right .bloom { animation-delay: 0.55s; }
 
+.ring-perspective {
+  position: fixed;
+  inset: 0;
+  perspective: 1100px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.love-ring {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: ringSpin 80s linear infinite;
+  animation-play-state: paused;
+}
+body.bloomed .love-ring {
+  animation-play-state: running;
+}
+@keyframes ringSpin {
+  from { transform: rotateX(-14deg) rotateY(0deg); }
+  to { transform: rotateX(-14deg) rotateY(360deg); }
+}
+
+.love-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-size: clamp(10px, 1.7vmin, 14px);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: rgba(185, 200, 245, 0.85);
+  text-shadow: 0 0 8px rgba(120, 150, 255, 0.5);
+  backface-visibility: hidden;
+}
+
+.scene {
+  z-index: 2;
+}
+
 .moon {
   position: fixed;
   top: 7vh;

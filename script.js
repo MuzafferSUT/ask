@@ -1,3 +1,45 @@
+const lovePhrases = [
+  "Seni seviyorum", "I love you", "Te amo", "Je t'aime", "Ich liebe dich",
+  "Ti amo", "Eu te amo", "Я люблю тебя", "Я кохаю тебе", "Kocham cię",
+  "Ik hou van je", "Jag älskar dig", "Jeg elsker deg", "Rakastan sinua",
+  "Σ' αγαπώ", "Miluji tě", "Ľúbim ťa", "Szeretlek", "Te iubesc",
+  "Обичам те", "Volim te", "Ljubim te", "Aš myliu tave", "Es tevi mīlu",
+  "Ma armastan sind", "Ég elska þig", "Eg elski teg", "Tá mé i ngrá leat",
+  "Rwy'n dy garu di", "Tha gaol agam ort", "Maite zaitut", "T'estimo",
+  "Quérote", "أحبك", "אני אוהב אותך", "دوستت دارم", "Main tumse pyar karta hoon",
+  "میں تم سے پیار کرتا ہوں", "Ami tomay bhalobashi", "நான் உன்னை நேசிக்கிறேன்",
+  "Nenu ninnu premistunnanu", "Naanu ninnu preethi", "Njan ninne snedigikkunnu",
+  "Me tujhyavar prem karto", "Hoon tame prem karu chhu", "Main tainu pyar karda haan",
+  "Ma timlai maya garchu", "Mam oyata adarei", "ฉันรักเธอ", "Anh yêu em",
+  "Aku cinta kamu", "Mahal kita", "ខ្ញុំស្រឡាញ់អ្នក", "Khoy hak jao", "Naing ko chit tl",
+  "Bi chamd hairtai", "Men seni jaqsy koremin", "Seni sevaman", "Seni sevirəm",
+  "Shen migmaqvarxar", "Es kez sirum em", "Të dua", "Те сакам", "Inħobbok",
+  "Ech hunn dech gär", "Ek het jou lief", "Nakupenda", "Ngiyakuthanda",
+  "Ndiyakuthanda", "Ina son ka", "Mo nifẹ ẹ", "A hụrụ m gị n'anya",
+  "愛してる", "사랑해", "我爱你", "Ngo oi nei", "Wa ai li", "Nga khyed rang la dga' ba",
+  "Aloha wau ia 'oe", "Kei te aroha ahau ki a koe", "Ou te alofa ia oe", "Au lomani kemuni",
+  "Ofa atu au kiate koe", "Mi amas vin", "Te quiero", "T'aimi", "Te voglio bene",
+  "At voj ben", "Te vol ben", "Me 'gar ac'hanout", "My 'th kar", "Ta mee graihagh",
+  "Я кахаю цябе", "Люблю тя", "Ich hab dich lieb", "Ti vogghiu bonu", "T'amo",
+  "Te quier", "Quero-te", "Ti amu", "Ik hâld fan dy", "Ikh hob dikh lib",
+  "A luve ye", "Mwen renmen ou", "Moi tomak bhal pau", "Muve tomku bhala paichi",
+  "Aku tresna kowe", "Gihigugma tika", "Ay-ayatenka", "Gin higugma ka",
+  "Tiako ianao", "Ke u rata", "Ke a go rata", "Ndinokuda", "Ndimakukonda",
+  "Ndagukunda", "Ndakukunda", "Nkwagala", "Ine wedejeshalehu", "Waan ku hayaa",
+  "Ez ji te hez dikem", "Man turo dust medoram", "Men seni süyöm"
+];
+
+const loveRing = document.getElementById('loveRing');
+const ringCount = lovePhrases.length;
+lovePhrases.forEach((phrase, i) => {
+  const el = document.createElement('span');
+  el.className = 'love-item';
+  el.textContent = phrase;
+  el.style.transform =
+    'rotateY(' + (i * 360 / ringCount) + 'deg) translateZ(clamp(230px, 46vmin, 350px)) translate(-50%, -50%)';
+  loveRing.appendChild(el);
+});
+
 const mainFlower = document.querySelector('.f-main .flower');
 document.querySelector('.f-left').appendChild(mainFlower.cloneNode(true));
 document.querySelector('.f-right').appendChild(mainFlower.cloneNode(true));
