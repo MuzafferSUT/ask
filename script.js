@@ -173,7 +173,7 @@ const canvas = document.getElementById('particleFlower');
 const ctx = canvas.getContext('2d');
 let W = 0, H = 0;
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   W = window.innerWidth;
   H = window.innerHeight;
   canvas.width = W * dpr;
@@ -187,13 +187,37 @@ resize();
 
 const isSmall = W < 640;
 const particles = [];
+
+const spriteCache = new Map();
+function getSprite(text, color, size) {
+  const key = text + '|' + color + '|' + size;
+  let spr = spriteCache.get(key);
+  if (!spr) {
+    const font = size + 'px "Segoe UI", sans-serif';
+    const meas = document.createElement('canvas').getContext('2d');
+    meas.font = font;
+    const w = Math.ceil(meas.measureText(text).width) + 4;
+    const h = Math.ceil(size * 1.5) + 4;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d');
+    g.font = font;
+    g.fillStyle = color;
+    g.textBaseline = 'middle';
+    g.fillText(text, 2, h / 2);
+    spr = c;
+    spriteCache.set(key, spr);
+  }
+  return spr;
+}
 (function buildParticles() {
   const layers = [
     { petals: 9, len: 150, wid: 52, z: 26, colors: ['#ff4fa3', '#ff6fbf', '#e83e9a'] },
     { petals: 8, len: 112, wid: 44, z: 52, colors: ['#ff6fc0', '#ff8fd0', '#f45bb0'] },
     { petals: 6, len: 78, wid: 34, z: 74, colors: ['#ff9ad6', '#ffb3e2', '#ff85cb'] }
   ];
-  const per = isSmall ? 110 : 230;
+  const per = isSmall ? 55 : 110;
   layers.forEach((L, li) => {
     for (let p = 0; p < L.petals; p++) {
       const a = (p / L.petals) * Math.PI * 2 + li * 0.35;
@@ -207,7 +231,7 @@ const particles = [];
         particles.push({
           x, y, z,
           c: L.colors[(Math.random() * L.colors.length) | 0],
-          s: 5.5 + Math.random() * 2.5,
+          s: 6 + ((Math.random() * 3) | 0),
           t: lovePhrases[(Math.random() * lovePhrases.length) | 0]
         });
       }
@@ -218,7 +242,7 @@ const particles = [];
     const r = Math.pow(Math.random(), 0.5) * 20;
     particles.push({
       x: Math.cos(a) * r, y: Math.sin(a) * r, z: 82 + (Math.random() - 0.5) * 12,
-      c: '#ffd75e', s: 5.5 + Math.random() * 2.5,
+      c: '#ffd75e', s: 6 + ((Math.random() * 3) | 0),
       t: lovePhrases[(Math.random() * lovePhrases.length) | 0]
     });
   }
@@ -230,7 +254,7 @@ const particles = [];
       y: 30 + t * 250,
       z: (Math.random() - 0.5) * 12,
       c: Math.random() < 0.5 ? '#3fae5a' : '#57c46f',
-      s: 5.5 + Math.random() * 2.5,
+      s: 6 + ((Math.random() * 3) | 0),
       t: lovePhrases[(Math.random() * lovePhrases.length) | 0]
     });
   }
@@ -244,7 +268,7 @@ const particles = [];
         y: yy + Math.cos(a) * r * 0.45,
         z: (Math.random() - 0.5) * 10,
         c: '#3f9e58',
-        s: 5.5 + Math.random() * 2.5,
+        s: 6 + ((Math.random() * 3) | 0),
         t: lovePhrases[(Math.random() * lovePhrases.length) | 0]
       });
     }
@@ -255,9 +279,12 @@ let bloomT = 0;
 let bloomed = false;
 function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
+let lastFrame = 0;
 function drawFlower(ts) {
   requestAnimationFrame(drawFlower);
-  bloomT += ((bloomed ? 1 : 0) - bloomT) * 0.04;
+  if (ts - lastFrame < 40) return;
+  lastFrame = ts;
+  bloomT += ((bloomed ? 1 : 0) - bloomT) * 0.06;
   ctx.clearRect(0, 0, W, H);
   const ang = ts * 0.0001;
   const cos = Math.cos(ang), sin = Math.sin(ang);
@@ -273,9 +300,8 @@ function drawFlower(ts) {
     const sy = cy + p.y * persp * scale;
     const depth = Math.max(0, Math.min(1, (z1 + 120) / 240));
     ctx.globalAlpha = 0.2 + 0.8 * depth;
-    ctx.fillStyle = p.c;
-    ctx.font = p.s + 'px "Segoe UI", sans-serif';
-    ctx.fillText(p.t, sx, sy);
+    const spr = getSprite(p.t, p.c, p.s);
+    ctx.drawImage(spr, sx - spr.width / 2, sy - spr.height / 2);
   }
   ctx.globalAlpha = 1;
 }
