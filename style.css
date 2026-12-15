@@ -90,6 +90,40 @@ body.bloomed .flower-wrap {
 .f-right { --tilt: 9deg; animation-duration: 4.6s; animation-delay: 0.8s; }
 .f-left .bloom, .f-right .bloom { animation-delay: 0.55s; }
 
+#particleFlower {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stats {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 2;
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: rgba(185, 200, 245, 0.85);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+body.bloomed .stats { opacity: 1; }
+.stats b { color: #ffffff; font-weight: 600; }
+
+.pov {
+  margin-top: 14px;
+  font-size: clamp(10px, 2.2vmin, 13px);
+  font-style: italic;
+  color: rgba(185, 200, 245, 0.7);
+  opacity: 0;
+}
+body.bloomed .pov {
+  animation: fadeIn 1.5s ease 3.4s forwards;
+}
+
 .ring-perspective {
   position: fixed;
   inset: 0;

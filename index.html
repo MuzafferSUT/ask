@@ -8,103 +8,20 @@
 </head>
 <body>
   <div class="stars" id="stars"></div>
-
+  <canvas id="particleFlower"></canvas>
   <div class="moon"></div>
 
-  <div class="ring-perspective">
-    <div class="love-ring" id="loveRing"></div>
+  <div class="stats" id="stats">
+    <div>sentences <b id="statSentences">0</b> / 22,186</div>
+    <div>languages <b id="statLangs">0</b> / 117</div>
   </div>
 
   <main class="scene">
-    <div class="bouquet">
-      <div class="flower-wrap f-left"></div>
-      <div class="flower-wrap f-main">
-      <svg class="flower" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" aria-label="Mavi kolombin çiçeği">
-        <defs>
-          <radialGradient id="petalBlue" cx="50%" cy="35%" r="75%">
-            <stop offset="0%" stop-color="#7aa7ff"/>
-            <stop offset="45%" stop-color="#4a6fe3"/>
-            <stop offset="100%" stop-color="#2b3f9e"/>
-          </radialGradient>
-          <radialGradient id="petalInner" cx="50%" cy="40%" r="70%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="60%" stop-color="#dfe9ff"/>
-            <stop offset="100%" stop-color="#a9c2ff"/>
-          </radialGradient>
-          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff7c0"/>
-            <stop offset="70%" stop-color="#ffd75e"/>
-            <stop offset="100%" stop-color="#f0a92e"/>
-          </radialGradient>
-          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5da464"/>
-            <stop offset="100%" stop-color="#2f6b3a"/>
-          </linearGradient>
-          <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="3"/>
-          </filter>
-        </defs>
-
-        <!-- gövde -->
-        <g class="stem">
-          <path d="M200 300 C 196 360, 204 420, 200 505" stroke="url(#stemGrad)" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <!-- yapraklar -->
-          <path class="leaf leaf-l" d="M199 400 C 160 385, 130 395, 112 425 C 145 432, 178 425, 199 410 Z" fill="#3f8a4f"/>
-          <path class="leaf leaf-r" d="M201 440 C 240 425, 270 435, 288 465 C 255 472, 222 465, 201 450 Z" fill="#357a44"/>
-        </g>
-
-        <!-- tomurcuk (yan) -->
-        <g class="bud" transform="translate(268 330)">
-          <path d="M0 0 C -14 -6, -20 -24, -12 -40 C -2 -52, 14 -50, 18 -36 C 22 -20, 12 -4, 0 0 Z" fill="#3d5cc9"/>
-          <path d="M0 0 C -6 -8, -8 -22, -3 -34" stroke="#2b3f9e" stroke-width="2" fill="none"/>
-        </g>
-
-        <!-- çiçek başı -->
-        <g class="bloom" transform="translate(200 210)">
-          <!-- dış taç yapraklar (5 adet, arkaya mahmuzlu) -->
-          <g class="petals-outer">
-            <path class="petal p1" d="M0 10 C -34 -6, -52 -44, -38 -78 C -30 -98, -8 -104, 6 -92 C 22 -78, 20 -40, 8 12 Z" fill="url(#petalBlue)"/>
-            <path class="petal p2" d="M0 10 C -34 -6, -52 -44, -38 -78 C -30 -98, -8 -104, 6 -92 C 22 -78, 20 -40, 8 12 Z" fill="url(#petalBlue)" transform="rotate(72)"/>
-            <path class="petal p3" d="M0 10 C -34 -6, -52 -44, -38 -78 C -30 -98, -8 -104, 6 -92 C 22 -78, 20 -40, 8 12 Z" fill="url(#petalBlue)" transform="rotate(144)"/>
-            <path class="petal p4" d="M0 10 C -34 -6, -52 -44, -38 -78 C -30 -98, -8 -104, 6 -92 C 22 -78, 20 -40, 8 12 Z" fill="url(#petalBlue)" transform="rotate(216)"/>
-            <path class="petal p5" d="M0 10 C -34 -6, -52 -44, -38 -78 C -30 -98, -8 -104, 6 -92 C 22 -78, 20 -40, 8 12 Z" fill="url(#petalBlue)" transform="rotate(288)"/>
-          </g>
-          <!-- iç taç yapraklar (5 adet, beyaz kaşık) -->
-          <g class="petals-inner">
-            <path class="ipetal i1" d="M0 4 C -12 -2, -18 -22, -10 -38 C -4 -48, 6 -48, 10 -38 C 16 -22, 10 -2, 0 4 Z" fill="url(#petalInner)"/>
-            <path class="ipetal i2" d="M0 4 C -12 -2, -18 -22, -10 -38 C -4 -48, 6 -48, 10 -38 C 16 -22, 10 -2, 0 4 Z" fill="url(#petalInner)" transform="rotate(72)"/>
-            <path class="ipetal i3" d="M0 4 C -12 -2, -18 -22, -10 -38 C -4 -48, 6 -48, 10 -38 C 16 -22, 10 -2, 0 4 Z" fill="url(#petalInner)" transform="rotate(144)"/>
-            <path class="ipetal i4" d="M0 4 C -12 -2, -18 -22, -10 -38 C -4 -48, 6 -48, 10 -38 C 16 -22, 10 -2, 0 4 Z" fill="url(#petalInner)" transform="rotate(216)"/>
-            <path class="ipetal i5" d="M0 4 C -12 -2, -18 -22, -10 -38 C -4 -48, 6 -48, 10 -38 C 16 -22, 10 -2, 0 4 Z" fill="url(#petalInner)" transform="rotate(288)"/>
-          </g>
-          <!-- merkez / ercik başları -->
-          <g class="stamens">
-            <circle cx="0" cy="-6" r="13" fill="url(#centerGlow)"/>
-            <g stroke="#f7c948" stroke-width="2" stroke-linecap="round">
-              <line x1="0" y1="-6" x2="0" y2="-24"/>
-              <line x1="0" y1="-6" x2="15" y2="-18"/>
-              <line x1="0" y1="-6" x2="-15" y2="-18"/>
-              <line x1="0" y1="-6" x2="19" y2="-2"/>
-              <line x1="0" y1="-6" x2="-19" y2="-2"/>
-            </g>
-            <g fill="#fff3b0">
-              <circle cx="0" cy="-24" r="3"/>
-              <circle cx="15" cy="-18" r="3"/>
-              <circle cx="-15" cy="-18" r="3"/>
-              <circle cx="19" cy="-2" r="3"/>
-              <circle cx="-19" cy="-2" r="3"/>
-            </g>
-          </g>
-        </g>
-      </svg>
-      </div>
-      <div class="flower-wrap f-right"></div>
-    </div>
-
     <div class="message" id="message">
       <h1 data-text="Şerife'ye özel bir çiçek 🌸"></h1>
       <p data-text="Şerife için açtı."></p>
     </div>
+    <p class="pov">pov: i wrote “i love you” 22,000 times… in 117 languages</p>
     <p class="hint">Dokun — çiçek Şerife için açsın 🌸</p>
   </main>
 
