@@ -75,10 +75,62 @@ function playBloomChime() {
   } catch (e) {}
 }
 
+function typeMessages() {
+  const els = document.querySelectorAll('.message [data-text]');
+  let idx = 0;
+  function typeNext() {
+    if (idx >= els.length) return;
+    const el = els[idx++];
+    const chars = [...el.dataset.text];
+    let i = 0;
+    const iv = setInterval(() => {
+      el.textContent += chars[i++];
+      if (i >= chars.length) {
+        clearInterval(iv);
+        setTimeout(typeNext, 350);
+      }
+    }, 55);
+  }
+  typeNext();
+}
+
+const heartEmojis = ['💙', '🌸', '💗', '✨'];
+function spawnHearts(x, y) {
+  for (let i = 0; i < 6; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = (x + (Math.random() * 60 - 30)) + 'px';
+    h.style.top = (y + (Math.random() * 20 - 10)) + 'px';
+    h.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+    h.style.setProperty('--s', (16 + Math.random() * 18) + 'px');
+    h.style.animationDelay = (Math.random() * 0.25) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2200);
+  }
+}
+
+function spawnShootingStar() {
+  const s = document.createElement('div');
+  s.className = 'shooting-star';
+  s.style.left = (30 + Math.random() * 60) + '%';
+  s.style.top = (5 + Math.random() * 30) + '%';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1400);
+}
+setInterval(spawnShootingStar, 6000);
+
 function bloom() {
   if (document.body.classList.contains('bloomed')) return;
   document.body.classList.add('bloomed');
   playBloomSound();
+  setTimeout(typeMessages, 2400);
 }
-document.addEventListener('click', bloom);
-document.addEventListener('touchstart', bloom, { passive: true });
+document.addEventListener('click', (e) => {
+  if (!document.body.classList.contains('bloomed')) bloom();
+  else spawnHearts(e.clientX, e.clientY);
+});
+document.addEventListener('touchstart', (e) => {
+  if (!document.body.classList.contains('bloomed')) bloom();
+  else if (e.touches[0]) spawnHearts(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
