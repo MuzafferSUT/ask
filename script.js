@@ -1,3 +1,11 @@
+const mainFlower = document.querySelector('.f-main .flower');
+document.querySelector('.f-left').appendChild(mainFlower.cloneNode(true));
+document.querySelector('.f-right').appendChild(mainFlower.cloneNode(true));
+
+window.addEventListener('load', () => {
+  setTimeout(() => document.body.classList.add('loaded'), 500);
+});
+
 const starsContainer = document.getElementById('stars');
 
 for (let i = 0; i < 90; i++) {
@@ -127,10 +135,12 @@ function bloom() {
   setTimeout(typeMessages, 2400);
 }
 document.addEventListener('click', (e) => {
+  if (!document.body.classList.contains('loaded')) return;
   if (!document.body.classList.contains('bloomed')) bloom();
   else spawnHearts(e.clientX, e.clientY);
 });
 document.addEventListener('touchstart', (e) => {
+  if (!document.body.classList.contains('loaded')) return;
   if (!document.body.classList.contains('bloomed')) bloom();
   else if (e.touches[0]) spawnHearts(e.touches[0].clientX, e.touches[0].clientY);
 }, { passive: true });

@@ -71,8 +71,68 @@ body.bloomed .flower-wrap {
 }
 
 @keyframes sway {
-  0%, 100% { transform: rotate(-2.5deg); }
-  50% { transform: rotate(2.5deg); }
+  0%, 100% { transform: rotate(calc(var(--tilt, 0deg) - 2.5deg)); }
+  50% { transform: rotate(calc(var(--tilt, 0deg) + 2.5deg)); }
+}
+
+.bouquet {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.f-left, .f-right {
+  width: min(34vmin, 190px);
+  margin: 0 -3vmin 1vh;
+  opacity: 0.95;
+}
+.f-left { --tilt: -9deg; animation-duration: 6.2s; }
+.f-right { --tilt: 9deg; animation-duration: 4.6s; animation-delay: 0.8s; }
+.f-left .bloom, .f-right .bloom { animation-delay: 0.55s; }
+
+.moon {
+  position: fixed;
+  top: 7vh;
+  right: 9vw;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e6c2 55%, #d8c795);
+  box-shadow: 0 0 40px 12px rgba(255, 244, 200, 0.3), 0 0 120px 40px rgba(255, 244, 200, 0.12);
+}
+.moon::before, .moon::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(180, 160, 110, 0.35);
+}
+.moon::before { width: 18px; height: 18px; top: 22%; left: 55%; }
+.moon::after { width: 12px; height: 12px; top: 55%; left: 30%; }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #070b1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.8s ease;
+}
+.loader span {
+  font-size: 44px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.loader p {
+  color: #b9c8f5;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+}
+body.loaded .loader {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .bloom {
