@@ -43,6 +43,17 @@ setInterval(spawnPetal, 2200);
 spawnPetal();
 spawnPetal();
 
+const bloomSound = new Audio('bloom.wav');
+
+function playBloomSound() {
+  try {
+    bloomSound.currentTime = 0;
+    bloomSound.play().catch(() => playBloomChime());
+  } catch (e) {
+    playBloomChime();
+  }
+}
+
 let audioCtx;
 function playBloomChime() {
   try {
@@ -67,7 +78,7 @@ function playBloomChime() {
 function bloom() {
   if (document.body.classList.contains('bloomed')) return;
   document.body.classList.add('bloomed');
-  playBloomChime();
+  playBloomSound();
 }
 document.addEventListener('click', bloom);
 document.addEventListener('touchstart', bloom, { passive: true });
