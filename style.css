@@ -54,6 +54,22 @@ html, body {
   overflow: visible;
 }
 
+body.bloomed .flower {
+  animation: flowerPulse 3s ease-in-out 2.8s infinite;
+}
+@keyframes flowerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+body.bloomed .flower-wrap {
+  animation: sway 5s ease-in-out infinite, glowPulse 3s ease-in-out 2.8s infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(90, 130, 255, 0.4)); }
+  50% { filter: drop-shadow(0 0 38px rgba(130, 165, 255, 0.85)); }
+}
+
 @keyframes sway {
   0%, 100% { transform: rotate(-2.5deg); }
   50% { transform: rotate(2.5deg); }
