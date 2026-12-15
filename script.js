@@ -42,3 +42,10 @@ function spawnPetal() {
 setInterval(spawnPetal, 2200);
 spawnPetal();
 spawnPetal();
+
+function bloom() {
+  if (document.body.classList.contains('bloomed')) return;
+  document.body.classList.add('bloomed');
+}
+document.addEventListener('click', bloom);
+document.addEventListener('touchstart', bloom, { passive: true });
