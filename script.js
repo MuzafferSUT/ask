@@ -43,9 +43,31 @@ setInterval(spawnPetal, 2200);
 spawnPetal();
 spawnPetal();
 
+let audioCtx;
+function playBloomChime() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t = now + i * 0.15;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 1.3);
+    });
+  } catch (e) {}
+}
+
 function bloom() {
   if (document.body.classList.contains('bloomed')) return;
   document.body.classList.add('bloomed');
+  playBloomChime();
 }
 document.addEventListener('click', bloom);
 document.addEventListener('touchstart', bloom, { passive: true });
