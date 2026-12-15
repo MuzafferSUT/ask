@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: radial-gradient(ellipse at 50% 30%, #1b2a5e 0%, #0d1330 55%, #070b1f 100%);
+  color: #eaf0ff;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: #cfe0ff;
+  border-radius: 50%;
+  animation: twinkle var(--tw, 3s) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.scene {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.flower-wrap {
+  width: min(62vmin, 340px);
+  animation: sway 5s ease-in-out infinite;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 0 22px rgba(90, 130, 255, 0.45));
+}
+
+.flower {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.bloom {
+  transform-origin: 0 10px;
+  animation: bloom 2.4s cubic-bezier(0.34, 1.4, 0.44, 1) 0.4s both;
+}
+
+@keyframes bloom {
+  from { transform: translate(200px, 210px) scale(0.05) rotate(-30deg); opacity: 0; }
+  to { transform: translate(200px, 210px) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.petal {
+  transform-origin: 0 10px;
+  animation: petalOpen 1.6s ease-out both;
+}
+.p2 { animation-delay: 0.12s; }
+.p3 { animation-delay: 0.24s; }
+.p4 { animation-delay: 0.36s; }
+.p5 { animation-delay: 0.48s; }
+
+@keyframes petalOpen {
+  from { transform: rotate(var(--r, 0deg)) scaleY(0.1); opacity: 0; }
+  to { transform: rotate(var(--r, 0deg)) scaleY(1); opacity: 1; }
+}
+.p1 { --r: 0deg; }
+.p2 { --r: 72deg; }
+.p3 { --r: 144deg; }
+.p4 { --r: 216deg; }
+.p5 { --r: 288deg; }
+
+.ipetal {
+  transform-origin: 0 4px;
+  animation: innerOpen 1.4s ease-out 0.9s both;
+}
+@keyframes innerOpen {
+  from { opacity: 0; transform: rotate(var(--r, 0deg)) scaleY(0.2); }
+  to { opacity: 1; transform: rotate(var(--r, 0deg)) scaleY(1); }
+}
+.i1 { --r: 0deg; } .i2 { --r: 72deg; } .i3 { --r: 144deg; } .i4 { --r: 216deg; } .i5 { --r: 288deg; }
+
+.stamens {
+  animation: fadeIn 1s ease-out 1.6s both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stem, .bud {
+  animation: grow 1.8s ease-out both;
+  transform-origin: 200px 505px;
+}
+.bud { animation-delay: 1.2s; }
+@keyframes grow {
+  from { opacity: 0; transform: scaleY(0.2); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+.leaf {
+  transform-origin: 200px 420px;
+  animation: leafIn 1.2s ease-out 1.4s both;
+}
+@keyframes leafIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.message {
+  text-align: center;
+  opacity: 0;
+  animation: messageIn 2s ease-out 2.4s forwards;
+  padding: 0 24px;
+}
+
+.message h1 {
+  font-size: clamp(1.5rem, 4.5vmin, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(140, 170, 255, 0.6);
+}
+
+.message p {
+  margin-top: 10px;
+  font-size: clamp(0.95rem, 2.6vmin, 1.2rem);
+  font-weight: 300;
+  color: #b9c8f5;
+  letter-spacing: 0.12em;
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.petal-float {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-110vh) translateX(var(--drift, 0px)) rotate(340deg); opacity: 0; }
+}
