@@ -846,3 +846,30 @@ html, body {
 .back {
   border-radius: 4px;
 }
+
+/* --- GIF tarzı peeling + pul kenarlı hediye kartı --- */
+.door.open .front {
+  animation: peel 0.7s cubic-bezier(0.55, 0, 0.7, 0.4) forwards;
+}
+@keyframes peel {
+  0% { transform: rotate3d(1, 0.35, 0, 0deg) translate(0, 0); opacity: 1; }
+  25% { transform: rotate3d(1, 0.35, 0, -28deg) translate(-2%, -5%); opacity: 1; }
+  60% { transform: rotate3d(1, 0.35, 0, -100deg) translate(-6%, -11%); opacity: 0.95; }
+  100% { transform: rotate3d(1, 0.35, 0, -155deg) translate(-12%, -18%) scale(0.7); opacity: 0; }
+}
+
+.back {
+  background: #fffdf8;
+  color: #4a2f18;
+  box-shadow: 0 3px 7px rgba(19, 78, 74, 0.28);
+}
+.back::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  border: 2px dashed rgba(198, 40, 40, 0.55);
+  pointer-events: none;
+}
+.back .gift { position: relative; z-index: 1; }
+.back .label { position: relative; z-index: 1; }
