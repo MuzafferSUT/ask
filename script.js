@@ -268,6 +268,9 @@ function spawnSnowflake() {
 setInterval(spawnSnowflake, 350);
 for (let i = 0; i < 30; i++) spawnSnowflake();
 
-window.addEventListener('load', () => {
+function markLoaded() {
   setTimeout(() => document.body.classList.add('loaded'), 400);
-});
+}
+if (document.readyState === 'complete') markLoaded();
+else window.addEventListener('load', markLoaded);
+setTimeout(() => document.body.classList.add('loaded'), 1500);
