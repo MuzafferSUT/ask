@@ -9,11 +9,38 @@
 <body>
   <div class="snow" id="snow"></div>
 
+  <div class="marquee" id="marquee">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>🎄 Advent Takvimi</span><span>✨</span>
+        <span>Şerife'ye özel</span><span>✨</span>
+        <span>24 kapı · 24 hediye</span><span>✨</span>
+        <span>Her gün bir sürpriz</span><span>✨</span>
+      </div>
+    </div>
+  </div>
+
   <header class="head">
     <span class="pill liquid-glass">24 gün · 24 sürpriz</span>
     <h1>🎄 Advent Takvimi</h1>
     <p>Şerife'ye — her kapının arkasında küçük bir hediye var</p>
   </header>
+
+  <div class="chips-wrap">
+    <div class="chip-row" id="chipRow">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tümü<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="sevgi" aria-pressed="false">💗 Sevgi<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="tatli" aria-pressed="false">🍫 Tatlılar<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="deneyim" aria-pressed="false">✨ Deneyimler<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="hediye" aria-pressed="false">🎁 Hediyeler<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">
+      <p class="summary-empty">Bir kategori seçin</p>
+      <div class="summary-panel"><div><div class="summary-box">
+        <span class="summary-text" id="summaryText"></span>
+      </div></div></div>
+    </div>
+  </div>
 
   <main class="calendar" id="calendar"></main>
 

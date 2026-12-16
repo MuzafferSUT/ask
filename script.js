@@ -1,27 +1,28 @@
 const gifts = [
-  { e: '🌹', t: 'Bir gül' },
-  { e: '💋', t: 'Bir öpücük' },
-  { e: '🍫', t: 'Çikolata' },
-  { e: '☕', t: 'Sıcak kakao' },
-  { e: '🎵', t: 'Bizim şarkımız' },
-  { e: '⭐', t: 'Bir dilek' },
-  { e: '💌', t: 'Aşk mektubu' },
-  { e: '🌸', t: 'Çiçek buketi' },
-  { e: '🕯️', t: 'Mum ışığında akşam' },
-  { e: '🎬', t: 'Film gecesi' },
-  { e: '🍪', t: 'Ev yapımı kurabiye' },
-  { e: '📖', t: 'Birlikte kitap' },
-  { e: '💆', t: 'Masaj' },
-  { e: '🫖', t: 'Çay saati' },
-  { e: '🌙', t: 'Ay ışığında yürüyüş' },
-  { e: '🧸', t: 'Peluş ayıcık' },
-  { e: '💐', t: 'Renkli çiçekler' },
-  { e: '🍽️', t: 'Akşam yemeği' },
-  { e: '🤗', t: 'Sımsıkı kucak' },
-  { e: '🎂', t: 'Pasta' },
-  { e: '❄️', t: 'Karda yürüyüş' },
-  { e: '💎', t: 'Sürpriz' },
-  { e: '❤️', t: 'Seni seviyorum' }
+  { e: '🌹', t: 'Bir gül', c: 'sevgi' },
+  { e: '💋', t: 'Bir öpücük', c: 'sevgi' },
+  { e: '🍫', t: 'Çikolata', c: 'tatli' },
+  { e: '☕', t: 'Sıcak kakao', c: 'tatli' },
+  { e: '🎵', t: 'Bizim şarkımız', c: 'deneyim' },
+  { e: '⭐', t: 'Bir dilek', c: 'sevgi' },
+  { e: '💌', t: 'Aşk mektubu', c: 'sevgi' },
+  { e: '🌸', t: 'Çiçek buketi', c: 'sevgi' },
+  { e: '🕯️', t: 'Mum ışığında akşam', c: 'deneyim' },
+  { e: '🎬', t: 'Film gecesi', c: 'deneyim' },
+  { e: '🍪', t: 'Ev yapımı kurabiye', c: 'tatli' },
+  { e: '📖', t: 'Birlikte kitap', c: 'deneyim' },
+  { e: '💆', t: 'Masaj', c: 'deneyim' },
+  { e: '🫖', t: 'Çay saati', c: 'tatli' },
+  { e: '🌙', t: 'Ay ışığında yürüyüş', c: 'deneyim' },
+  { e: '🧸', t: 'Peluş ayıcık', c: 'hediye' },
+  { e: '💐', t: 'Renkli çiçekler', c: 'sevgi' },
+  { e: '🍽️', t: 'Akşam yemeği', c: 'deneyim' },
+  { e: '🤗', t: 'Sımsıkı kucak', c: 'sevgi' },
+  { e: '🎂', t: 'Pasta', c: 'tatli' },
+  { e: '❄️', t: 'Karda yürüyüş', c: 'deneyim' },
+  { e: '💎', t: 'Sürpriz', c: 'hediye' },
+  { e: '🎁', t: 'Sarmalanmış hediye', c: 'hediye' },
+  { e: '❤️', t: 'Seni seviyorum', c: 'sevgi' }
 ];
 
 const STORAGE_KEY = 'advent-ask-opened';
@@ -51,6 +52,7 @@ gifts.forEach((g, i) => {
   const n = i + 1;
   const door = document.createElement('button');
   door.className = 'door';
+  door.dataset.cat = g.c;
   door.style.setProperty('--d', (500 + i * 55) + 'ms');
   door.setAttribute('aria-label', n + '. gün kapısı');
   door.innerHTML =
@@ -106,6 +108,39 @@ function burst(x, y) {
     setTimeout(() => c.remove(), 1000);
   }
 }
+
+const marquee = document.getElementById('marquee');
+const marqueeTrack = marquee.querySelector('.marquee__track');
+const marqueeGroup = marquee.querySelector('.marquee__group');
+marqueeTrack.appendChild(marqueeGroup.cloneNode(true));
+function setMarqueeDuration() {
+  const w = marqueeGroup.getBoundingClientRect().width;
+  if (w > 0) marqueeTrack.style.setProperty('--dur', (w / 55) + 's');
+}
+window.addEventListener('load', setMarqueeDuration);
+window.addEventListener('resize', setMarqueeDuration);
+setMarqueeDuration();
+
+const chipRow = document.getElementById('chipRow');
+const summary = document.getElementById('summary');
+const summaryText = document.getElementById('summaryText');
+const doors = [...document.querySelectorAll('.door')];
+
+chipRow.addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  chipRow.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+  chip.setAttribute('aria-pressed', 'true');
+  const f = chip.dataset.filter;
+  let visible = 0;
+  doors.forEach((d) => {
+    const show = f === 'all' || d.dataset.cat === f;
+    d.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  summaryText.textContent = visible + ' / ' + doors.length + ' kapı gösteriliyor';
+  summary.classList.add('has');
+});
 
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
