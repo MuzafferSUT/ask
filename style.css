@@ -623,3 +623,71 @@ body.loaded .loader {
     transition: none;
   }
 }
+
+/* --- stüdyo / ürün-fotoğrafı teması --- */
+html, body {
+  background: radial-gradient(ellipse at 50% 0%, #fbf8f1 0%, #f3ecdd 60%, #ece2cc 100%);
+  color: #3f3a33;
+}
+.snow { display: none; }
+
+.marquee {
+  border-bottom: 1px solid rgba(120, 80, 30, 0.18);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__group span { color: #a16207; }
+
+.head h1 { color: #7f1d1d; text-shadow: none; }
+.head p { color: #6b6257; }
+.rotator { color: #b45309; }
+.opened-stat { color: #8a8172; }
+.opened-stat b { color: #b45309; }
+
+.chip {
+  background: #fff;
+  color: #1c2e1e;
+  border: 1px solid #e7e0d2;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.chip:hover { background: #f5f0e4; }
+.chip[aria-pressed='true'] {
+  background: #7f1d1d;
+  color: #fff;
+  border-color: #7f1d1d;
+  box-shadow: 0 4px 10px rgba(127, 29, 29, 0.25);
+}
+.summary-empty { color: #8a8172; }
+.summary-box {
+  background: #fff;
+  border-color: #e7e0d2;
+  color: #44403c;
+}
+
+.loader { background: #f6f1e7; }
+.loader p { color: #6b6257; }
+
+.music-btn, .reset-btn {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(120, 80, 30, 0.25);
+  color: #44403c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.music-btn:hover, .reset-btn:hover { background: #fff; }
+
+.cyl-shadow {
+  background: radial-gradient(ellipse, rgba(80, 50, 20, 0.35), transparent 70%);
+}
+
+.face3d {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 7px),
+    linear-gradient(rgba(198, 40, 40, 0.96), rgba(170, 28, 28, 0.96)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 18px 40px rgba(80, 50, 20, 0.35);
+}
+
+.page-grain { opacity: 0.05; }
+
+.final { background: rgba(246, 241, 231, 0.85); }
