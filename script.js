@@ -68,6 +68,7 @@ gifts.forEach((g, i) => {
     door.classList.add('open');
     markOpened(n);
     playPop();
+    checkFinal();
     const r = door.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
   });
@@ -141,6 +142,40 @@ chipRow.addEventListener('click', (e) => {
   summaryText.textContent = visible + ' / ' + doors.length + ' kapı gösteriliyor';
   summary.classList.add('has');
 });
+
+const music = new Audio('music.wav');
+music.loop = true;
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.addEventListener('click', () => {
+  if (music.paused) {
+    music.play().then(() => { musicBtn.textContent = '🔊'; }).catch(() => {});
+  } else {
+    music.pause();
+    musicBtn.textContent = '🔇';
+  }
+});
+
+const finalOverlay = document.getElementById('final');
+function checkFinal() {
+  if (getOpened().size >= gifts.length) showFinal();
+}
+function showFinal() {
+  finalOverlay.hidden = false;
+  if (music.paused) {
+    music.play().then(() => { musicBtn.textContent = '🔊'; }).catch(() => {});
+  }
+  let bursts = 0;
+  const iv = setInterval(() => {
+    for (let i = 0; i < 4; i++) {
+      burst(Math.random() * window.innerWidth, -20 - Math.random() * 60);
+    }
+    if (++bursts > 40) clearInterval(iv);
+  }, 120);
+}
+document.getElementById('finalClose').addEventListener('click', () => {
+  finalOverlay.hidden = true;
+});
+checkFinal();
 
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
