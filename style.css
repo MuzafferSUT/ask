@@ -390,7 +390,7 @@ body.loaded .loader {
   position: fixed;
   left: 18px;
   bottom: 18px;
-  z-index: 60;
+  z-index: 80;
   padding: 10px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -452,6 +452,7 @@ body.loaded .loader {
   transition: background-color 0.2s;
 }
 .final-close:hover { background: rgba(245, 217, 160, 0.15); }
+.final-close + .final-close { margin-left: 10px; }
 @keyframes finalIn {
   from { opacity: 0; transform: scale(0.8) translateY(30px); }
   to { opacity: 1; transform: none; }
