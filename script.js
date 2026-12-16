@@ -55,7 +55,7 @@ const DOORS_PER_FACE = 4;
 gifts.forEach((g, i) => {
   const n = i + 1;
   const faceIdx = Math.floor(i / DOORS_PER_FACE);
-  let face = cylinder.children[faceIdx];
+  let face = cylinder.querySelectorAll('.face3d')[faceIdx];
   if (!face) {
     face = document.createElement('div');
     face.className = 'face3d';
@@ -70,7 +70,7 @@ gifts.forEach((g, i) => {
   door.innerHTML =
     '<div class="door-inner">' +
       '<div class="door-tilt">' +
-        '<div class="face front"><span class="num">' + n + '</span><span class="lock">🔒</span></div>' +
+        '<div class="face front"><span class="num">' + n + '</span></div>' +
         '<div class="face back"><span class="gift">' + g.e + '</span><span class="label">' + g.t + '</span></div>' +
       '</div>' +
     '</div>';
