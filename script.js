@@ -207,7 +207,7 @@ document.querySelectorAll('.rotator').forEach((r) => {
   setInterval(() => {
     const prev = items[i];
     prev.classList.replace('is-active', 'is-leaving');
-    setTimeout(() => prev.classList.remove('is-leaving'), 400);
+    setTimeout(() => prev.classList.remove('is-leaving'), 260);
     i = (i + 1) % items.length;
     items[i].classList.add('is-active');
   }, +r.dataset.interval || 2000);

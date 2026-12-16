@@ -307,9 +307,10 @@ html, body {
 .rotator > span {
   grid-area: 1 / 1;
   justify-self: center;
+  white-space: nowrap;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 .rotator > span.is-active { opacity: 1; transform: none; }
 .rotator > span.is-leaving { opacity: 0; transform: translateY(-8px); }
