@@ -1,28 +1,29 @@
 const gifts = [
-  { e: '🌹', t: 'Bir gül', c: 'sevgi' },
-  { e: '💋', t: 'Bir öpücük', c: 'sevgi' },
-  { e: '🍫', t: 'Çikolata', c: 'tatli' },
-  { e: '☕', t: 'Sıcak kakao', c: 'tatli' },
-  { e: '🎵', t: 'Bizim şarkımız', c: 'deneyim' },
-  { e: '⭐', t: 'Bir dilek', c: 'sevgi' },
-  { e: '💌', t: 'Aşk mektubu', c: 'sevgi' },
-  { e: '🌸', t: 'Çiçek buketi', c: 'sevgi' },
-  { e: '🕯️', t: 'Mum ışığında akşam', c: 'deneyim' },
-  { e: '🎬', t: 'Film gecesi', c: 'deneyim' },
-  { e: '🍪', t: 'Ev yapımı kurabiye', c: 'tatli' },
-  { e: '📖', t: 'Birlikte kitap', c: 'deneyim' },
-  { e: '💆', t: 'Masaj', c: 'deneyim' },
-  { e: '🫖', t: 'Çay saati', c: 'tatli' },
-  { e: '🌙', t: 'Ay ışığında yürüyüş', c: 'deneyim' },
-  { e: '🧸', t: 'Peluş ayıcık', c: 'hediye' },
-  { e: '💐', t: 'Renkli çiçekler', c: 'sevgi' },
-  { e: '🍽️', t: 'Akşam yemeği', c: 'deneyim' },
-  { e: '🤗', t: 'Sımsıkı kucak', c: 'sevgi' },
-  { e: '🎂', t: 'Pasta', c: 'tatli' },
-  { e: '❄️', t: 'Karda yürüyüş', c: 'deneyim' },
-  { e: '💎', t: 'Sürpriz', c: 'hediye' },
-  { e: '🎁', t: 'Sarmalanmış hediye', c: 'hediye' },
-  { e: '❤️', t: 'Seni seviyorum', c: 'sevgi' }
+  { e: '🌹', t: 'Bir gül', c: 'sevgi' , i: '🎄' },
+  { e: '💋', t: 'Bir öpücük', c: 'sevgi' , i: '🌟' },
+  { e: '🍫', t: 'Çikolata', c: 'tatli' , i: '🔔' },
+  { e: '☕', t: 'Sıcak kakao', c: 'tatli' , i: '☕' },
+  { e: '🎵', t: 'Bizim şarkımız', c: 'deneyim' , i: '🎵' },
+  { e: '⭐', t: 'Bir dilek', c: 'sevgi' , i: '⭐' },
+  { e: '💌', t: 'Aşk mektubu', c: 'sevgi' , i: '💌' },
+  { e: '🌸', t: 'Çiçek buketi', c: 'sevgi' , i: '🌸' },
+  { e: '🕯️', t: 'Mum ışığında akşam', c: 'deneyim' , i: '🕯️' },
+  { e: '🎬', t: 'Film gecesi', c: 'deneyim' , i: '🎬' },
+  { e: '🍪', t: 'Ev yapımı kurabiye', c: 'tatli' , i: '🍪' },
+  { e: '📖', t: 'Birlikte kitap', c: 'deneyim' , i: '📖' },
+  { e: '💆', t: 'Masaj', c: 'deneyim' , i: '💆' },
+  { e: '🫖', t: 'Çay saati', c: 'tatli' , i: '🫖' },
+  { e: '🌙', t: 'Ay ışığında yürüyüş', c: 'deneyim' , i: '🌙' },
+  { e: '🧸', t: 'Peluş ayıcık', c: 'hediye' , i: '🧸' },
+  { e: '💐', t: 'Renkli çiçekler', c: 'sevgi' , i: '🎁' },
+  { e: '🍽️', t: 'Akşam yemeği', c: 'deneyim' , i: '🍽️' },
+  { e: '🤗', t: 'Sımsıkı kucak', c: 'sevgi' , i: '🤗' },
+  { e: '🎂', t: 'Pasta', c: 'tatli' , i: '🎂' },
+  { e: '❄️', t: 'Karda yürüyüş', c: 'deneyim' , i: '❄️' },
+  { e: '💎', t: 'Sürpriz', c: 'hediye' , i: '💎' },
+  { e: '🎁', t: 'Sarmalanmış hediye', c: 'hediye' , i: '🎁' },
+  { e: '❤️', t: 'Seni seviyorum', c: 'sevgi' , i: '❤️' },
+  { e: '🎶', t: 'Noel şarkısı', c: 'deneyim' , i: '🎶' }
 ];
 
 const STORAGE_KEY = 'advent-ask-opened';
@@ -48,7 +49,7 @@ function playPop() {
 }
 
 const calendar = document.getElementById('calendar');
-const COLS = window.innerWidth < 420 ? 3 : window.innerWidth < 720 ? 4 : 6;
+const COLS = 5;
 const ROWS = Math.ceil(gifts.length / COLS);
 
 gifts.forEach((g, i) => {
@@ -59,12 +60,13 @@ gifts.forEach((g, i) => {
   const door = document.createElement('button');
   door.className = 'door';
   door.dataset.cat = g.c;
+  door.classList.add('t-' + ['red', 'green', 'white'][i % 3]);
   door.style.setProperty('--d', (400 + diag * 85) + 'ms');
   door.setAttribute('aria-label', n + '. gün kapısı');
   door.innerHTML =
     '<div class="door-inner">' +
       '<div class="door-tilt">' +
-        '<div class="face front"><span class="num">' + n + '</span></div>' +
+        '<div class="face front"><span class="num">' + n + '</span><span class="ico">' + g.i + '</span></div>' +
         '<div class="face back"><span class="gift">' + g.e + '</span><span class="label">' + g.t + '</span></div>' +
       '</div>' +
     '</div>';

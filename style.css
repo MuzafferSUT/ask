@@ -786,3 +786,63 @@ html, body {
   100% { transform: rotate3d(1, 0.35, 0, -150deg) translate(-10%, -16%) scale(0.7); opacity: 0; }
 }
 .door.open .front::before, .door.open .front::after { animation: none; }
+
+/* --- turkuaz zemin + 5x5 pul mozaiği (referans görseline göre) --- */
+html, body {
+  background: radial-gradient(ellipse at 50% 0%, #8fe0d4 0%, #6fd3c6 55%, #57c4b6 100%);
+  color: #134e4a;
+}
+
+.marquee { border-bottom-color: rgba(19, 78, 74, 0.25); }
+.marquee__group span { color: #0f766e; }
+.head h1 { color: #134e4a; }
+.head p { color: #115e59; }
+.rotator { color: #b45309; }
+.opened-stat { color: #0f766e; }
+.opened-stat b { color: #b45309; }
+.chip[aria-pressed='true'] { background: #0f766e; border-color: #0f766e; box-shadow: 0 4px 10px rgba(15, 118, 110, 0.3); }
+.loader { background: #6fd3c6; }
+.loader p { color: #134e4a; }
+
+.calendar {
+  max-width: 860px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 6px 14px 56px;
+}
+@media (max-width: 560px) { .calendar { gap: 6px; padding: 4px 8px 48px; } }
+
+.door { aspect-ratio: 1 / 1; }
+
+.front {
+  border-radius: 4px;
+  box-shadow: 0 3px 7px rgba(19, 78, 74, 0.28);
+}
+.front::before { content: none; }
+.t-red .front { background: linear-gradient(160deg, #e03131, #c62828); }
+.t-green .front { background: linear-gradient(160deg, #1e7a4a, #14532d); }
+.t-white .front { background: #fffdf8; }
+
+.front::after {
+  inset: 3px;
+  border-radius: 3px;
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+}
+.t-white .front::after { border-color: rgba(198, 40, 40, 0.65); }
+
+.front .num {
+  margin-top: 0;
+  font-size: clamp(0.9rem, 3.2vmin, 1.6rem);
+  color: #f5d9a0;
+}
+.t-white .front .num { color: #c62828; }
+.front .ico {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(0.7rem, 2.4vmin, 1.2rem);
+  opacity: 0.9;
+}
+
+.back {
+  border-radius: 4px;
+}
