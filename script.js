@@ -39,6 +39,14 @@ function markOpened(n) {
 const calendar = document.getElementById('calendar');
 const opened = getOpened();
 
+const popSound = new Audio('bloom.wav');
+function playPop() {
+  try {
+    popSound.currentTime = 0;
+    popSound.play().catch(() => {});
+  } catch (e) {}
+}
+
 gifts.forEach((g, i) => {
   const n = i + 1;
   const door = document.createElement('button');
@@ -80,14 +88,6 @@ gifts.forEach((g, i) => {
   }
   calendar.appendChild(door);
 });
-
-const popSound = new Audio('bloom.wav');
-function playPop() {
-  try {
-    popSound.currentTime = 0;
-    popSound.play().catch(() => {});
-  } catch (e) {}
-}
 
 const burstEmojis = ['🎉', '✨', '🎁', '⭐', '💛'];
 function burst(x, y) {

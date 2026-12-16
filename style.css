@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
 html, body {
   min-height: 100%;
   font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -250,4 +255,18 @@ body.loaded .loader {
 @keyframes pulse {
   0%, 100% { opacity: 0.35; transform: scale(0.9); }
   50% { opacity: 1; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door, .head .pill, .head h1, .head p, .snowflake, .confetti, .loader span {
+    animation: none !important;
+  }
+  .door, .head .pill, .head h1, .head p {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .door-tilt, .door-inner {
+    transition: none;
+  }
 }
