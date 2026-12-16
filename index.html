@@ -3,31 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Şerife'ye Özel 🌸</title>
+  <title>🎄 Advent Takvimi — Şerife'ye</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="stars" id="stars"></div>
-  <canvas id="particleFlower"></canvas>
-  <div class="moon"></div>
+  <div class="snow" id="snow"></div>
 
-  <div class="stats" id="stats">
-    <div>sentences <b id="statSentences">0</b> / 22,186</div>
-    <div>languages <b id="statLangs">0</b> / 117</div>
-  </div>
+  <header class="head">
+    <span class="pill liquid-glass">24 gün · 24 sürpriz</span>
+    <h1>🎄 Advent Takvimi</h1>
+    <p>Şerife'ye — her kapının arkasında küçük bir hediye var</p>
+  </header>
 
-  <main class="scene">
-    <div class="message" id="message">
-      <h1 data-text="Şerife'ye özel bir çiçek 🌸"></h1>
-      <p data-text="Şerife için açtı."></p>
-    </div>
-    <p class="pov">pov: i wrote “i love you” 22,000 times… in 117 languages</p>
-    <p class="hint">Dokun — çiçek Şerife için açsın 🌸</p>
-  </main>
+  <main class="calendar" id="calendar"></main>
 
   <div class="loader" id="loader">
-    <span>🌸</span>
-    <p>Şerife için hazırlanıyor…</p>
+    <span>🎄</span>
+    <p>Takvim hazırlanıyor…</p>
   </div>
 
   <script src="script.js"></script>
