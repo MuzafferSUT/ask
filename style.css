@@ -36,7 +36,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  padding-bottom: 15vh;
   gap: 8px;
 }
 
@@ -320,7 +321,7 @@ body.bloomed .hint {
   font-size: clamp(1.5rem, 4.5vmin, 2.4rem);
   font-weight: 300;
   letter-spacing: 0.08em;
-  text-shadow: 0 0 18px rgba(140, 170, 255, 0.6);
+  text-shadow: 0 0 18px rgba(140, 170, 255, 0.6), 0 2px 12px rgba(7, 11, 31, 0.9), 0 0 4px rgba(7, 11, 31, 0.9);
 }
 
 .message p {
@@ -329,6 +330,7 @@ body.bloomed .hint {
   font-weight: 300;
   color: #b9c8f5;
   letter-spacing: 0.12em;
+  text-shadow: 0 1px 8px rgba(7, 11, 31, 0.9);
 }
 
 @keyframes messageIn {
