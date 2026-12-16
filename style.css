@@ -901,3 +901,36 @@ html, body {
     opacity: 0;
   }
 }
+
+/* --- çizimdeki 5 aşamalı diyagonal soyulma --- */
+.door.open .front {
+  transform-origin: 0% 100%;
+  animation: peel5 0.8s cubic-bezier(0.55, 0, 0.6, 0.4) forwards;
+}
+@keyframes peel5 {
+  0% {
+    transform: rotate3d(0.707, -0.707, 0, 0deg);
+    filter: brightness(1) drop-shadow(0 0 0 rgba(0,0,0,0));
+    opacity: 1;
+  }
+  25% {
+    transform: rotate3d(0.707, -0.707, 0, -38deg) translate(2%, -4%);
+    filter: brightness(1.16) drop-shadow(-4px 6px 8px rgba(0,0,0,0.35));
+    opacity: 1;
+  }
+  50% {
+    transform: rotate3d(0.707, -0.707, 0, -85deg) translate(6%, -9%);
+    filter: brightness(1.08) drop-shadow(-7px 10px 12px rgba(0,0,0,0.32));
+    opacity: 1;
+  }
+  75% {
+    transform: rotate3d(0.707, -0.707, 0, -130deg) translate(10%, -14%);
+    filter: brightness(0.98) drop-shadow(-9px 14px 15px rgba(0,0,0,0.28));
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate3d(0.707, -0.707, 0, -170deg) translate(14%, -20%) scale(0.68);
+    filter: brightness(0.9) drop-shadow(-10px 16px 18px rgba(0,0,0,0.25));
+    opacity: 0;
+  }
+}
