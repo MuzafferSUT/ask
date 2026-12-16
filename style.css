@@ -737,3 +737,52 @@ html, body {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .door:nth-child(even) .front .num { color: #e8c766; }
+
+/* --- küçük pullar + gerçek perforasyon + pul sökme açılışı --- */
+.calendar {
+  max-width: 1150px;
+  gap: 8px;
+}
+@media (min-width: 900px) { .calendar { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 899px) { .calendar { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 560px) { .calendar { grid-template-columns: repeat(4, 1fr); gap: 6px; } }
+
+.door { aspect-ratio: 4 / 5; }
+
+.front {
+  background: #fffdf8;
+  box-shadow: 0 3px 8px rgba(80, 50, 20, 0.22);
+  border-radius: 6px;
+}
+.front::before {
+  inset: 7px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #e03131 0%, #c62828 100%);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+}
+.door:nth-child(even) .front::before {
+  background: linear-gradient(160deg, #1e5b38 0%, #14532d 100%);
+}
+.front::after {
+  inset: -1px;
+  border-radius: 6px;
+  border: 4px dotted #e9dec6;
+}
+.front .num { font-size: clamp(0.9rem, 2.6vmin, 1.5rem); }
+
+.back {
+  transform: none;
+  z-index: 0;
+}
+.front { z-index: 1; }
+.door.open .door-inner { transform: none; }
+.door.open .front {
+  transform-origin: 0% 100%;
+  animation: peel 0.55s cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
+}
+@keyframes peel {
+  0% { transform: rotate(0deg); opacity: 1; }
+  55% { transform: rotate3d(1, 0.35, 0, -95deg) translate(-4%, -8%); opacity: 0.95; }
+  100% { transform: rotate3d(1, 0.35, 0, -150deg) translate(-10%, -16%) scale(0.7); opacity: 0; }
+}
+.door.open .front::before, .door.open .front::after { animation: none; }
