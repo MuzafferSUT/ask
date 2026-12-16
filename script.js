@@ -177,6 +177,14 @@ document.getElementById('finalClose').addEventListener('click', () => {
 });
 checkFinal();
 
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Tüm kapılar kapanacak ve takvim baştan başlayacak. Emin misin?')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    document.getElementById('final').hidden = true;
+    location.reload();
+  }
+});
+
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
   const f = document.createElement('div');
