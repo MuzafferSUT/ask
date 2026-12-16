@@ -934,3 +934,48 @@ html, body {
     opacity: 0;
   }
 }
+
+/* --- şerit bazlı gerçekçi curl peeling (şeritten dalga) --- */
+.door.open .front { animation: none; }
+
+.front .strips {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--i) * 10%);
+  height: 11%;
+  transform-origin: 0% 100%;
+  display: block;
+}
+.t-red .strip { background: linear-gradient(160deg, #e03131, #c62828); }
+.t-green .strip { background: linear-gradient(160deg, #1e7a4a, #14532d); }
+.t-white .strip { background: #fffdf8; }
+
+.door.open .strip {
+  animation: stripPeel 0.65s cubic-bezier(0.55, 0, 0.6, 0.4) forwards;
+  animation-delay: calc((9 - var(--i)) * 50ms);
+}
+@keyframes stripPeel {
+  0% { transform: rotate3d(0.707, -0.707, 0, 0deg) translate(0, 0); filter: brightness(1); opacity: 1; }
+  40% { transform: rotate3d(0.707, -0.707, 0, -70deg) translate(4%, -8%); filter: brightness(1.2) drop-shadow(-4px 6px 6px rgba(0,0,0,0.3)); opacity: 1; }
+  100% { transform: rotate3d(0.707, -0.707, 0, -165deg) translate(12%, -18%) scaleY(0.6); filter: brightness(0.9); opacity: 0; }
+}
+
+.door.open .front .num,
+.door.open .front .ico {
+  transform-origin: 0% 100%;
+  animation: stripPeel 0.65s cubic-bezier(0.55, 0, 0.6, 0.4) forwards;
+  animation-delay: 460ms;
+}
+.door.open .front::after {
+  animation: perfFade 0.25s ease 460ms forwards;
+}
+@keyframes perfFade { to { opacity: 0; } }
+
+.door { perspective: 600px; }

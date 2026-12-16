@@ -66,7 +66,9 @@ gifts.forEach((g, i) => {
   door.innerHTML =
     '<div class="door-inner">' +
       '<div class="door-tilt">' +
-        '<div class="face front"><span class="num">' + n + '</span><span class="ico">' + g.i + '</span></div>' +
+        '<div class="face front">' +
+        '<span class="strips">' + Array.from({length: 10}, (_, k) => '<i class="strip" style="--i:' + k + '"></i>').join('') + '</span>' +
+        '<span class="num">' + n + '</span><span class="ico">' + g.i + '</span></div>' +
         '<div class="face back"><span class="gift">' + g.e + '</span><span class="label">' + g.t + '</span></div>' +
       '</div>' +
     '</div>';
