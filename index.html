@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Advent Takvimi — Şerife'ye</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="marquee" id="marquee">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>🎄 Advent Takvimi</span><span>✨</span>
+        <span>Şerife'ye özel</span><span>✨</span>
+        <span>25 kapı · 25 hediye</span><span>✨</span>
+        <span>Her gün bir sürpriz</span><span>✨</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="head">
+    <span class="pill liquid-glass">25 gün · 25 sürpriz</span>
+    <h1>🎄 Advent Takvimi</h1>
+    <p>Şerife'yi
+      <span class="rotator" data-interval="2000" aria-hidden="true"><span class="is-active">seviyorum</span><span>özlüyorum</span><span>düşünüyorum</span><span>minnettarım</span></span><span class="sr-only">seviyorum, özlüyorum, düşünüyorum</span>
+      — her kapının arkasında küçük bir hediye var</p>
+    <p class="opened-stat"><b id="openedCount">0</b> / 25 kapı açıldı</p>
+  </header>
+
+  <div class="chips-wrap">
+    <div class="chip-row" id="chipRow">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tümü<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="sevgi" aria-pressed="false">💗 Sevgi<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="tatli" aria-pressed="false">🍫 Tatlılar<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="deneyim" aria-pressed="false">✨ Deneyimler<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="chip" data-filter="hediye" aria-pressed="false">🎁 Hediyeler<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <div class="summary" id="summary" aria-live="polite">
+      <p class="summary-empty">Bir kategori seçin</p>
+      <div class="summary-panel"><div><div class="summary-box">
+        <span class="summary-text" id="summaryText"></span>
+      </div></div></div>
+    </div>
+  </div>
+
+  <main class="calendar" id="calendar"></main>
+
+  <button id="musicBtn" class="music-btn" aria-label="Müzik aç/kapat">🔇</button>
+  <button id="resetBtn" class="reset-btn" aria-label="Takvimi sıfırla">🔄 Sıfırla</button>
+
+  <div class="final" id="final" hidden>
+    <div class="final-card">
+      <span class="final-emoji">🎉</span>
+      <h2>Tüm kapılar açıldı!</h2>
+      <p>Seni seviyorum Şerife ❤️</p>
+      <button id="finalClose" class="final-close">Kapat</button>
+      <button id="finalReset" class="final-close">🔄 Baştan başla</button>
+    </div>
+  </div>
+
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="loader" id="loader">
+    <span>🎄</span>
+    <p>Takvim hazırlanıyor…</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
