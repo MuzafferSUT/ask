@@ -137,8 +137,15 @@ body.loaded .door {
 .door.open .door-inner {
   transform: rotateY(180deg);
 }
-.door:not(.open):hover .door-inner {
-  transform: rotateY(14deg) scale(1.04);
+.door-tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--rs, 1));
+  transition: transform 0.18s ease-out;
+}
+.door.open .door-tilt {
+  transform: none;
 }
 
 .face {

@@ -47,8 +47,10 @@ gifts.forEach((g, i) => {
   door.setAttribute('aria-label', n + '. gün kapısı');
   door.innerHTML =
     '<div class="door-inner">' +
-      '<div class="face front"><span class="num">' + n + '</span><span class="lock">🔒</span></div>' +
-      '<div class="face back"><span class="gift">' + g.e + '</span><span class="label">' + g.t + '</span></div>' +
+      '<div class="door-tilt">' +
+        '<div class="face front"><span class="num">' + n + '</span><span class="lock">🔒</span></div>' +
+        '<div class="face back"><span class="gift">' + g.e + '</span><span class="label">' + g.t + '</span></div>' +
+      '</div>' +
     '</div>';
   if (opened.has(n)) door.classList.add('open');
   door.addEventListener('click', () => {
@@ -59,6 +61,23 @@ gifts.forEach((g, i) => {
     const r = door.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
   });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tilt = door.querySelector('.door-tilt');
+    door.addEventListener('pointermove', (e) => {
+      if (door.classList.contains('open')) return;
+      const r = door.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.setProperty('--ry', (nx * 16) + 'deg');
+      tilt.style.setProperty('--rx', (-ny * 16) + 'deg');
+      tilt.style.setProperty('--rs', '1.05');
+    });
+    door.addEventListener('pointerleave', () => {
+      tilt.style.setProperty('--ry', '0deg');
+      tilt.style.setProperty('--rx', '0deg');
+      tilt.style.setProperty('--rs', '1');
+    });
+  }
   calendar.appendChild(door);
 });
 
