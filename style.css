@@ -205,6 +205,43 @@ html, body {
   font-size: clamp(0.85rem, 2.4vmin, 1.05rem);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+  font-style: italic;
+  color: #f5d9a0;
+}
+.rotator > span {
+  grid-area: 1 / 1;
+  justify-self: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+.rotator > span.is-active { opacity: 1; transform: none; }
+.rotator > span.is-leaving { opacity: 0; transform: translateY(-8px); }
+
+.opened-stat {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(185, 200, 216, 0.8);
+}
+.opened-stat b {
+  color: #f5d9a0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
 .head .pill, .head h1, .head p {
   animation: blurRise 1s var(--ease-out-expo) var(--d, 0ms) both;
   animation-play-state: paused;

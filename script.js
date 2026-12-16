@@ -68,6 +68,7 @@ gifts.forEach((g, i) => {
     door.classList.add('open');
     markOpened(n);
     playPop();
+    updateOpenedStat();
     checkFinal();
     const r = door.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2);
@@ -186,6 +187,37 @@ function resetCalendar() {
 }
 document.getElementById('resetBtn').addEventListener('click', resetCalendar);
 document.getElementById('finalReset').addEventListener('click', resetCalendar);
+
+document.querySelectorAll('.rotator').forEach((r) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [...r.children];
+  let i = Math.max(0, items.findIndex((s) => s.classList.contains('is-active')));
+  setInterval(() => {
+    const prev = items[i];
+    prev.classList.replace('is-active', 'is-leaving');
+    setTimeout(() => prev.classList.remove('is-leaving'), 400);
+    i = (i + 1) % items.length;
+    items[i].classList.add('is-active');
+  }, +r.dataset.interval || 2000);
+});
+
+const openedCountEl = document.getElementById('openedCount');
+let shownCount = 0;
+function updateOpenedStat() {
+  const target = getOpened().size;
+  const t0 = performance.now();
+  const dur = 600;
+  function step(now) {
+    const t = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - t, 3);
+    shownCount = Math.round(shownCount + (target - shownCount) * e);
+    openedCountEl.textContent = shownCount;
+    if (t < 1 && shownCount !== target) requestAnimationFrame(step);
+    else openedCountEl.textContent = target;
+  }
+  requestAnimationFrame(step);
+}
+updateOpenedStat();
 
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
