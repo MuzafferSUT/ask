@@ -134,24 +134,21 @@ function playBloomChime() {
   } catch (e) {}
 }
 
-function typeMessages() {
-  const els = document.querySelectorAll('.message [data-text]');
-  let idx = 0;
-  function typeNext() {
-    if (idx >= els.length) return;
-    const el = els[idx++];
-    const chars = [...el.dataset.text];
-    let i = 0;
-    const iv = setInterval(() => {
-      el.textContent += chars[i++];
-      if (i >= chars.length) {
-        clearInterval(iv);
-        setTimeout(typeNext, 350);
-      }
-    }, 55);
-  }
-  typeNext();
+function buildWords() {
+  document.querySelectorAll('.message [data-text]').forEach((el, elIdx) => {
+    const words = el.dataset.text.split(' ');
+    el.textContent = '';
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'word';
+      s.textContent = w;
+      s.style.setProperty('--d', (elIdx * 400 + i * 110) + 'ms');
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(' '));
+    });
+  });
 }
+buildWords();
 
 function animateStats() {
   const elS = document.getElementById('statSentences');
@@ -313,7 +310,6 @@ function bloom() {
   document.body.classList.add('bloomed');
   playBloomSound();
   animateStats();
-  setTimeout(typeMessages, 2400);
 }
 document.addEventListener('click', (e) => {
   if (!document.body.classList.contains('loaded')) return;
