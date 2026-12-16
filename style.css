@@ -691,3 +691,49 @@ html, body {
 .page-grain { opacity: 0.05; }
 
 .final { background: rgba(246, 241, 231, 0.85); }
+
+/* --- pul (stamp) pencereler, tam sayfa ızgara --- */
+.calendar {
+  max-width: none;
+  padding: 6px 14px 56px;
+  gap: 10px;
+}
+@media (max-width: 720px) { .calendar { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 420px) { .calendar { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+
+.door {
+  aspect-ratio: 4 / 5;
+}
+
+.front {
+  background: #f7f1e3;
+  box-shadow: 0 4px 10px rgba(80, 50, 20, 0.25);
+  border-radius: 8px;
+}
+.front::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #e03131 0%, #c62828 100%);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+}
+.door:nth-child(even) .front::before {
+  background: linear-gradient(160deg, #1e5b38 0%, #14532d 100%);
+}
+.front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 2px dotted rgba(120, 80, 30, 0.55);
+  pointer-events: none;
+}
+.front .num {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+  color: #f5d9a0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.door:nth-child(even) .front .num { color: #e8c766; }

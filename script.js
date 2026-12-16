@@ -37,7 +37,6 @@ function markOpened(n) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...s])); } catch (e) {}
 }
 
-const calendar = document.getElementById('calendar');
 const opened = getOpened();
 
 const popSound = new Audio('bloom.wav');
@@ -48,24 +47,19 @@ function playPop() {
   } catch (e) {}
 }
 
-const cylinder = document.getElementById('cylinder');
-const FACE_COUNT = 6;
-const DOORS_PER_FACE = 4;
+const calendar = document.getElementById('calendar');
+const COLS = window.innerWidth < 420 ? 3 : window.innerWidth < 720 ? 4 : 6;
+const ROWS = Math.ceil(gifts.length / COLS);
 
 gifts.forEach((g, i) => {
   const n = i + 1;
-  const faceIdx = Math.floor(i / DOORS_PER_FACE);
-  let face = cylinder.querySelectorAll('.face3d')[faceIdx];
-  if (!face) {
-    face = document.createElement('div');
-    face.className = 'face3d';
-    face.style.transform = 'rotateY(' + (faceIdx * 360 / FACE_COUNT) + 'deg) translateZ(var(--cyl-r))';
-    cylinder.appendChild(face);
-  }
+  const row = Math.floor(i / COLS);
+  const col = i % COLS;
+  const diag = (ROWS - 1 - row) + col;
   const door = document.createElement('button');
   door.className = 'door';
   door.dataset.cat = g.c;
-  door.style.setProperty('--d', (500 + i * 55) + 'ms');
+  door.style.setProperty('--d', (400 + diag * 85) + 'ms');
   door.setAttribute('aria-label', n + '. gün kapısı');
   door.innerHTML =
     '<div class="door-inner">' +
@@ -102,7 +96,7 @@ gifts.forEach((g, i) => {
       tilt.style.setProperty('--rs', '1');
     });
   }
-  face.appendChild(door);
+  calendar.appendChild(door);
 });
 
 const burstEmojis = ['🎉', '✨', '🎁', '⭐', '💛'];
@@ -230,26 +224,6 @@ function updateOpenedStat() {
   requestAnimationFrame(step);
 }
 updateOpenedStat();
-
-const stage = document.getElementById('stage');
-let spinAngle = 0;
-let dragging = false;
-let lastX = 0;
-stage.addEventListener('pointerdown', (e) => {
-  dragging = true;
-  lastX = e.clientX;
-});
-window.addEventListener('pointermove', (e) => {
-  if (!dragging) return;
-  spinAngle += (e.clientX - lastX) * 0.35;
-  lastX = e.clientX;
-});
-window.addEventListener('pointerup', () => { dragging = false; });
-(function spin() {
-  if (!dragging) spinAngle += 0.06;
-  cylinder.style.setProperty('--spin', spinAngle + 'deg');
-  requestAnimationFrame(spin);
-})();
 
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
