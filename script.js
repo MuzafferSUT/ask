@@ -48,8 +48,20 @@ function playPop() {
   } catch (e) {}
 }
 
+const cylinder = document.getElementById('cylinder');
+const FACE_COUNT = 6;
+const DOORS_PER_FACE = 4;
+
 gifts.forEach((g, i) => {
   const n = i + 1;
+  const faceIdx = Math.floor(i / DOORS_PER_FACE);
+  let face = cylinder.children[faceIdx];
+  if (!face) {
+    face = document.createElement('div');
+    face.className = 'face3d';
+    face.style.transform = 'rotateY(' + (faceIdx * 360 / FACE_COUNT) + 'deg) translateZ(var(--cyl-r))';
+    cylinder.appendChild(face);
+  }
   const door = document.createElement('button');
   door.className = 'door';
   door.dataset.cat = g.c;
@@ -90,7 +102,7 @@ gifts.forEach((g, i) => {
       tilt.style.setProperty('--rs', '1');
     });
   }
-  calendar.appendChild(door);
+  face.appendChild(door);
 });
 
 const burstEmojis = ['🎉', '✨', '🎁', '⭐', '💛'];
@@ -218,6 +230,26 @@ function updateOpenedStat() {
   requestAnimationFrame(step);
 }
 updateOpenedStat();
+
+const stage = document.getElementById('stage');
+let spinAngle = 0;
+let dragging = false;
+let lastX = 0;
+stage.addEventListener('pointerdown', (e) => {
+  dragging = true;
+  lastX = e.clientX;
+});
+window.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  spinAngle += (e.clientX - lastX) * 0.35;
+  lastX = e.clientX;
+});
+window.addEventListener('pointerup', () => { dragging = false; });
+(function spin() {
+  if (!dragging) spinAngle += 0.06;
+  cylinder.style.setProperty('--spin', spinAngle + 'deg');
+  requestAnimationFrame(spin);
+})();
 
 const snowContainer = document.getElementById('snow');
 function spawnSnowflake() {
